@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://localhost:4321/temp/workbench.html"
+    }
+  },
+  "initialPage": "https://localhost:4321/temp/workbench.html"
+}

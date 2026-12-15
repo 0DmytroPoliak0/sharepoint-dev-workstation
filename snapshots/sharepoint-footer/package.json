@@ -1,0 +1,58 @@
+{
+  "name": "sl-pulse-footer",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.14.0 < 23.0.0"
+  },
+  "scripts": {
+    "test:footer": "node --test tests/footer-mount.test.cjs tests/footer-component.test.cjs",
+    "test:footer-browser": "node tests/footer-browser.cjs",
+    "test:footer-page-flow": "node tests/footer-browser.cjs --page-flow",
+    "build:page-footer-pilot": "node scripts/build-page-footer-pilot.cjs",
+    "build:footer-test": "node scripts/build-footer-package.cjs test",
+    "build:footer-prod": "node scripts/build-footer-package.cjs prod",
+    "build": "npm run test:footer && heft test --clean --production && heft package-solution --production",
+    "start": "heft start --clean",
+    "clean": "heft clean",
+    "eject-webpack": "heft eject-webpack"
+  },
+  "dependencies": {
+    "@microsoft/sp-application-base": "1.22.2",
+    "@microsoft/sp-core-library": "1.22.2",
+    "@microsoft/sp-http": "1.22.2",
+    "@microsoft/sp-page-context": "1.22.2",
+    "@microsoft/sp-webpart-base": "1.22.2",
+    "react": "17.0.1",
+    "react-dom": "17.0.1",
+    "tslib": "2.3.1"
+  },
+  "devDependencies": {
+    "@microsoft/eslint-config-spfx": "1.22.2",
+    "@microsoft/eslint-plugin-spfx": "1.22.2",
+    "@microsoft/sp-module-interfaces": "1.22.2",
+    "@microsoft/spfx-heft-plugins": "1.22.2",
+    "@microsoft/spfx-web-build-rig": "1.22.2",
+    "@rushstack/eslint-config": "4.5.2",
+    "@rushstack/heft": "1.1.2",
+    "@types/heft-jest": "1.0.2",
+    "@types/react": "17.0.45",
+    "@types/react-dom": "17.0.17",
+    "@types/webpack-env": "~1.15.2",
+    "@typescript-eslint/parser": "8.46.2",
+    "css-loader": "~7.1.2",
+    "eslint": "8.57.1",
+    "eslint-plugin-react-hooks": "4.3.0",
+    "jsdom": "20.0.3",
+    "sass-embedded": "1.77.8",
+    "typescript": "~5.8.0"
+  },
+  "overrides": {
+    "@rushstack/heft": "1.1.2",
+    "react": "17.0.1",
+    "react-dom": "17.0.1"
+  },
+  "resolutions": {
+    "@types/react": "17.0.45"
+  }
+}

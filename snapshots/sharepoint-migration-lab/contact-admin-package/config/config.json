@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "admin-tools-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/adminTools/AdminToolsWebPart.js",
+          "manifest": "./src/webparts/adminTools/AdminToolsWebPart.manifest.json"
+        }
+      ]
+    },
+    "contact-page-info-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/contactPageInfo/ContactPageInfoWebPart.js",
+          "manifest": "./src/webparts/contactPageInfo/ContactPageInfoWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "AdminToolsWebPartStrings": "lib/webparts/adminTools/loc/{locale}.js",
+    "ContactPageInfoWebPartStrings": "lib/webparts/contactPageInfo/loc/{locale}.js"
+  }
+}

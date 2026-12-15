@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "panel-opener-field-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/panelOpener/PanelOpenerFieldCustomizer.js",
+          "manifest": "./src/extensions/panelOpener/PanelOpenerFieldCustomizer.manifest.json"
+        }
+      ]
+    },
+    "dst-catalogue-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dstCatalogue/DstCatalogueWebPart.js",
+          "manifest": "./src/webparts/dstCatalogue/DstCatalogueWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PanelOpenerFieldCustomizerStrings": "lib/extensions/panelOpener/loc/{locale}.js",
+    "DstCatalogueWebPartStrings": "lib/webparts/dstCatalogue/loc/{locale}.js"
+  }
+}

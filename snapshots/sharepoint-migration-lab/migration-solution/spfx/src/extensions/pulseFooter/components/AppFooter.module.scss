@@ -1,0 +1,305 @@
+@use "sass:math";
+
+$chevron-size: 36px;
+$chevron-gap: 8px;
+$max-content-width: 1236px;
+
+.footer {
+  color: #fff;
+  background: rgb(0, 82, 147);
+  font-family: "BC Sans-1544122737", "BC Sans-785392474", "BC Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  position: relative;
+  z-index: 1000; /* ensure it sits above page labels */
+}
+
+.footer button,
+.footer input,
+.footer textarea,
+.footer select {
+  font-family: inherit;
+}
+
+.inner {
+  max-width: $max-content-width;
+  margin: 0 auto;
+  position: relative;
+}
+
+.logo {
+  height: 100px;
+  width: 100px;
+  display: block;
+  object-fit: contain;
+}
+
+.content {
+  padding: 24px 0 24px; /* match page horizontal gutters */
+  position: relative;
+  padding-right: 0; // collapse toggle handled inside inner container
+  overflow: visible; /* avoid clipping buttons/content */
+}
+
+.contentInner {
+  @extend .inner;
+}
+
+.contentRow {
+  display: flex;
+  align-items: center; // align chevron nicely with the first row of sections
+  gap: 12px;
+}
+
+.collapseTop {
+  position: absolute;
+  top: 24px;   // align with content top padding
+  right: 8px; // push closer to far right edge
+  z-index: 2;
+}
+
+.editTop {
+  position: absolute;
+  top: 24px;
+  right: 8px + 44px + 8px; // place left of collapse button with small gap
+  z-index: 2;
+}
+
+.sectionsGrid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 24px;
+  margin-left: 16px;   // match page gutter
+  margin-right: 16px;  // match page gutter
+}
+
+.section { min-width: 0; } // allow inner flex to shrink without overflow
+
+/* Edit mode layout adjustments */
+.isEdit .sectionsGrid {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); // wider sections only in edit mode
+  gap: 12px 28px;
+}
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.sectionActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.iconGroup {
+  display: flex;
+  align-items: center;
+  gap: 1px; // tighter spacing between icons
+  flex-wrap: nowrap;
+  width: 72px; // compact fixed width so text has more room
+}
+.sectionEdit {
+  margin-bottom: 16px; // more vertical space per section in edit mode
+}
+.sectionLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px; // match linkRow gap to avoid 1-2px left offset
+  min-width: 0; // allow title to shrink without overlapping icons
+}
+.sectionTitle {
+  font-weight: 400;
+  font-size: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%; // ensure same max width as links
+}
+.isEdit .sectionTitle {
+  margin-left: 4px; // fine-tune horizontal alignment with link rows
+}
+.sectionTitle > button {
+  max-width: 100%;
+  width: 100%;            // stretch to same width as links
+  display: inline-flex;   // keep button styling while allowing full width
+  font-weight: 400;       // enforce bold on the button text
+  box-sizing: border-box; // include padding in width
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.linkItem { margin: 10px 0; }
+.link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+.link:hover { text-decoration: underline; }
+.linkActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.linkTextBtn {
+  flex: 1 1 auto;
+  min-width: 0; // let text shrink within section width and ellipsize
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.addLinkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iconSpacer {
+  width: 72px; // matches .iconGroup width for perfect alignment
+  flex: 0 0 72px;
+}
+
+.btn {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 6px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.btnIcon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.btnIconOnly {
+  color: #fff; // active = white
+  border: none;
+  background: transparent;
+  padding: 2px; // tighter hitbox to keep icons close
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  border-radius: 4px;
+}
+.btnIconOnly[disabled] {
+  color: rgba(255, 255, 255, 0.5); // inactive = gray
+  pointer-events: none;
+}
+.btnIconOnly:not([disabled]):hover {
+  background: rgba(255, 255, 255, 0.15); // hover effect for active icon
+}
+.btnInlineIcon {
+  margin-right: 6px;
+  // keep natural glyph color; text remains white
+}
+.btnTextOnly { /* alias for clarity; same base as .btn */ }
+
+/* Only in edit mode enforce wider link text to reduce truncation */
+.isEdit .linkTextBtn {
+  min-width: 240px;
+}
+
+.chevronBtn { display: none; }
+@media (max-width: 599px) {
+  /* Section chevrons removed; keep hidden on mobile as well */
+  .chevronBtn { display: none; }
+  /* No extra left indent for links since chevrons are removed */
+  .links { margin-left: 0; }
+}
+
+.logoCenter {
+  padding: 12px 0 0;
+}
+.logoInner {
+  @extend .inner;
+  display: flex;
+  justify-content: center;
+}
+
+.bottom {
+  padding: 12px 0 16px;
+  position: relative;
+}
+.bottomInner {
+  @extend .inner;
+}
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 16px;   // match page gutter
+  margin-right: 16px;  // match page gutter
+}
+.expandBottom {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.actionsBar {
+  margin-left: 16px;   // align with sections grid
+  margin-right: 16px;  // align with sections grid
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.expandBottom {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.sepLine {
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.copy {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.bottomToggleInline {
+  flex: 0 0 auto;
+}
+
+/* When collapsed, always reserve space for the expand button so lines don't pass underneath */
+.isCollapsed .separator {
+  padding-right: 52px; // 36px button + ~16px breathing room
+}
+
+/* On mobile, reserve space on the right of the separator for the expand button
+   so the circle never overlaps the right separator line */
+@media (max-width: 599px) {
+  .separator {
+    padding-right: 52px; // 36px button + ~16px breathing room (8px offset + 8px gap)
+  }
+}

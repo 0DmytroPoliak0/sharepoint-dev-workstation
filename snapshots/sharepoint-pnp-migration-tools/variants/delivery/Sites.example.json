@@ -1,0 +1,10 @@
+{
+  "Sites": [
+    {
+      "SiteUrl": "https://example.sharepoint.com/sites/demo",
+      "Pages": [
+        "SitePages/Search.aspx"
+      ]
+    }
+  ]
+}

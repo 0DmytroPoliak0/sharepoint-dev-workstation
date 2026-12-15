@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "FraserHealth Pulse DST and Panel",
+    "id": "accc876b-20d4-4715-a616-c3f12893d5ff",
+    "version": "1.0.0.19",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Pulse DST Catalogue and panel opener"
+      },
+      "longDescription": {
+        "default": "Includes the DST Catalogue web part and Panel Opener field customizer."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Pulse DST and Panel",
+        "description": "Deploys the DST Catalogue web part and Panel Opener field customizer",
+        "id": "accc876b-20d4-4715-a616-c3f12893d5ff",
+        "version": "1.0.0.0",
+        "assets": {
+          "elementManifests": [
+            "FieldCustomizer.PanelOpener.xml"
+          ]
+        }
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/sl-pulse-dst-panel.sppkg"
+  }
+}

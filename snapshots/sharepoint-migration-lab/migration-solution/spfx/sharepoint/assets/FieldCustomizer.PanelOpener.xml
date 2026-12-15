@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!--
+    This provisions a site column bound to the Field Customizer with deployment-time properties.
+    NOTE:
+    - This creates a NEW column. It does NOT update built-in fields like LinkFilename/LinkFilenameNoMenu/LinkFilename2.
+    - To bind the customizer to existing OOTB fields in an existing library, use PnP PowerShell (see notes in chat).
+  -->
+  <Field
+    ID="{9E3A6D1C-6E5E-4A8C-8B1F-8E2B952B3E7D}"
+    Name="PanelOpener"
+    DisplayName="PanelOpener"
+    Type="Text"
+    Group="Custom Columns"
+    ClientSideComponentId="53990d65-fee2-43a7-9b59-c399075e84a1"
+    ClientSideComponentProperties="{ &quot;panelBaseUrl&quot;: &quot;https://apps.powerapps.com/play/e/cdc3a79a-997d-5b0f-8e2d-35f8377a8634/a/77ec26fe-8642-52c5-bde3-6a5c8b743ed3?tenantId=2760014e-922f-54cb-877e-346c6cdf862e&amp;hint=81d6cbaf-e40a-5ce9-8252-b8f9613245ab&amp;sourcetime=1771347177002&quot; }" />
+</Elements>

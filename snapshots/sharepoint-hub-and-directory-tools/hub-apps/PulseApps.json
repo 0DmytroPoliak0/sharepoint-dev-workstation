@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "key": "contact",
+      "displayName": "Contact Page Info",
+      "enabled": true,
+      "appId": "b1ed10d8-a151-5765-b906-6bac9fb21636",
+      "sourceSolutionId": "b8dfb4b3-dcd9-4c49-920a-f663cc113c67",
+      "expectedTitle": "FraserHealth Pulse Contact",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    },
+    {
+      "key": "admin",
+      "displayName": "Admin Tools",
+      "enabled": true,
+      "appId": "fba32d59-3a7e-5d1f-8a6a-1babc510248e",
+      "sourceSolutionId": "fd7f46ad-da80-4523-9cb6-b7ad3a009f3a",
+      "expectedTitle": "FraserHealth Pulse Admin",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    },
+    {
+      "key": "favourites",
+      "displayName": "My Favourites",
+      "enabled": false,
+      "appId": null,
+      "sourceSolutionId": "a8b9e537-e170-4cc2-9fcc-5e38707994e5",
+      "expectedTitle": "myfavourites-client-side-solution",
+      "identitySource": "Not returned in the owner-supplied 2026-11-04 inventory 20261104-141222-Inventory-4eb27719. Retained as an inactive selection; verify the live catalogue identity before enabling. No app ID is inferred from sourceSolutionId or another solution's name."
+    },
+    {
+      "key": "dst-catalogue",
+      "displayName": "DST Catalogue",
+      "enabled": false,
+      "appId": null,
+      "sourceSolutionId": "4c953631-89a0-42b5-a910-25652f7a4d5b",
+      "expectedTitle": "FraserHealth Pulse DST Catalogue Browse Buttons",
+      "identitySource": "Not returned in the owner-supplied 2026-11-04 inventory 20261104-141222-Inventory-4eb27719. Retained as an inactive selection; verify the live catalogue identity before enabling. No app ID is inferred from sourceSolutionId or another solution's name."
+    },
+    {
+      "key": "footer",
+      "displayName": "Pulse Footer (Application Customizer)",
+      "enabled": true,
+      "appId": "d848370b-baf6-55b2-a5aa-db73310e9963",
+      "sourceSolutionId": "874de30e-3a7a-4a33-83df-7de6fb5e7271",
+      "expectedTitle": "FraserHealth Pulse Footer",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    },
+    {
+      "key": "panel-opener",
+      "displayName": "Panel Opener (Field Customizer)",
+      "enabled": false,
+      "appId": null,
+      "sourceSolutionId": "accc876b-20d4-4715-a616-c3f12893d5ff",
+      "expectedTitle": "FraserHealth Pulse DST Catalogue Panel Opener",
+      "identitySource": "Not returned in the owner-supplied 2026-11-04 inventory 20261104-141222-Inventory-4eb27719. Retained as an inactive selection; verify the live catalogue identity before enabling. No app ID is inferred from sourceSolutionId or another solution's name."
+    },
+    {
+      "key": "banner",
+      "displayName": "Alert / Announcement Banner",
+      "enabled": true,
+      "appId": "00285672-9434-5217-b2da-0c41556bfb35",
+      "expectedTitle": "FraserHealth Pulse Alert Banner",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    },
+    {
+      "key": "search",
+      "displayName": "PnP Modern Search (HealthBC): Box, Results, Filters, Verticals",
+      "enabled": true,
+      "appId": "08493eaa-57b6-5395-b4cf-b99ea3f1ada2",
+      "sourceSolutionId": "b72ed0fe-070a-4bc6-af0b-6bc13376e8c7",
+      "expectedTitle": "PnP Modern Search - HealthBC - v4",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    },
+    {
+      "key": "homepage-quick-links",
+      "displayName": "Homepage Quick Links",
+      "enabled": true,
+      "appId": "43d35821-a3f4-5013-a848-e67de29dc7dc",
+      "expectedTitle": "FraserHealth Pulse Homepage Quick Links",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    },
+    {
+      "key": "query-bridge",
+      "displayName": "Power Apps Query Bridge",
+      "enabled": true,
+      "appId": "d589dc91-ec08-5526-b462-4eebeec32fe9",
+      "sourceSolutionId": "10fe7ebb-c053-4a11-8c58-881074dcfe5e",
+      "expectedTitle": "FraserHealth Pulse Power Apps Query Bridge",
+      "identitySource": "Catalogue item ID, exact title, deployed state, and SPFx flag verified in owner-supplied live inventory 20261104-141222-Inventory-4eb27719 on 2026-11-04. sourceSolutionId, when present, is separate package metadata."
+    }
+  ]
+}

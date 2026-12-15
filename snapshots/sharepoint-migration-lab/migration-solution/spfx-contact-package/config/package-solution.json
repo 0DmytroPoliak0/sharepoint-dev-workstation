@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "FraserHealth Pulse Contact",
+    "id": "b8dfb4b3-dcd9-4c49-920a-f663cc113c67",
+    "version": "1.0.0.21",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Pulse Contact Page Info"
+      },
+      "longDescription": {
+        "default": "Displays contact metadata from the current SharePoint page."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    }
+  },
+  "paths": {
+    "zippedPackage": "solution/sl-pulse-contact.sppkg"
+  }
+}

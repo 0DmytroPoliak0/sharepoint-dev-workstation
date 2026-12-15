@@ -1,0 +1,275 @@
+$max-content-width: 1236px;
+
+.footer {
+  color: #fff;
+  background: rgb(0, 82, 147);
+  // Use the site's custom font slot, falling back to its base font.
+  font-family: var(--fontFamilyCustomFont500, var(--fontFamilyBase, "Segoe UI", sans-serif));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  position: relative;
+  isolation: isolate; // keep local controls below SharePoint navigation/dialog layers
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.loadError { padding: 12px 16px; }
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 16px 8px;
+}
+
+.footer button:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.footer button,
+.footer input,
+.footer textarea,
+.footer select {
+  font-family: inherit;
+}
+
+.inner {
+  max-width: $max-content-width;
+  margin: 0 auto;
+  position: relative;
+}
+
+.logo {
+  height: 64px;
+  width: 64px;
+  display: block;
+  object-fit: contain;
+}
+
+.content {
+  padding: 16px 0;
+}
+
+.contentInner {
+  @extend .inner;
+}
+
+.sectionsGrid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 8px 24px;
+  margin-left: 16px;   // match page gutter
+  margin-right: 16px;  // match page gutter
+}
+
+.section { min-width: 0; } // allow inner flex to shrink without overflow
+
+/* Edit mode layout adjustments */
+.isEdit .sectionsGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 12px 28px;
+}
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.sectionActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.iconGroup {
+  display: flex;
+  align-items: center;
+  gap: 1px; // tighter spacing between icons
+  flex-wrap: nowrap;
+  width: 72px; // compact fixed width so text has more room
+  flex-shrink: 0;
+}
+.sectionEdit {
+  margin-bottom: 16px; // more vertical space per section in edit mode
+}
+.sectionLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px; // match linkRow gap to avoid 1-2px left offset
+  min-width: 0; // allow title to shrink without overlapping icons
+  flex: 1 1 auto;
+}
+.sectionTitle {
+  font-weight: 400;
+  font-size: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%; // ensure same max width as links
+  overflow-wrap: anywhere;
+}
+.isEdit .sectionTitle {
+  margin-left: 4px; // fine-tune horizontal alignment with link rows
+}
+.sectionTitle > button {
+  max-width: 100%;
+  width: 100%;            // stretch to same width as links
+  display: inline-flex;   // keep button styling while allowing full width
+  font-weight: 400;
+  box-sizing: border-box; // include padding in width
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.linkItem { margin: 10px 0; }
+.link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.link:hover { text-decoration: underline; }
+.linkActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.linkTextBtn {
+  flex: 1 1 auto;
+  min-width: 0; // let text shrink within section width and ellipsize
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.addLinkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iconSpacer {
+  width: 72px; // matches .iconGroup width for perfect alignment
+  flex: 0 0 72px;
+}
+
+.btn {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 6px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.btnIcon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.btnIconOnly {
+  color: #fff; // active = white
+  border: none;
+  background: transparent;
+  padding: 2px; // tighter hitbox to keep icons close
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  border-radius: 4px;
+}
+.btnIconOnly[disabled] {
+  color: rgba(255, 255, 255, 0.5); // inactive = gray
+  pointer-events: none;
+}
+.btnIconOnly:not([disabled]):hover {
+  background: rgba(255, 255, 255, 0.15); // hover effect for active icon
+}
+.btnInlineIcon {
+  margin-right: 6px;
+  // keep natural glyph color; text remains white
+}
+.btnTextOnly { /* alias for clarity; same base as .btn */ }
+
+/* Let edit labels shrink beside their action buttons on narrow screens. */
+.isEdit .linkTextBtn {
+  min-width: 0;
+  display: block; // a text box (not inline-flex) can actually show ellipsis
+}
+
+.logoCenter {
+  padding: 0 0 12px;
+}
+.logoInner {
+  @extend .inner;
+  display: flex;
+  justify-content: center;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  position: relative;
+}
+.bottomInner {
+  @extend .inner;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.actionsBar {
+  margin-left: 16px;   // align with sections grid
+  margin-right: 16px;  // align with sections grid
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sepLine {
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.copy {
+  font-size: 14px;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

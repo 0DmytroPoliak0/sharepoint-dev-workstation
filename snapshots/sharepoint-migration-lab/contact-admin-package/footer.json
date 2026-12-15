@@ -1,0 +1,36 @@
+{
+  "sections": [
+    {
+      "id": "fraser-health",
+      "title": "Fraser Health",
+      "links": [
+        {
+          "id": "about-us",
+          "text": "About us",
+          "url": "https://legacy-6e54aef6.example.org/"
+        },
+        {
+          "id": "careers",
+          "text": "Careers",
+          "url": "https://legacy-6e54aef6.example.org/"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "links": [
+        {
+          "id": "pulse-home",
+          "text": "Pulse home",
+          "url": "/sites/PulseTemplateTest01"
+        },
+        {
+          "id": "contact",
+          "text": "Contact",
+          "url": "/sites/PulseTemplateTest01"
+        }
+      ]
+    }
+  ]
+}

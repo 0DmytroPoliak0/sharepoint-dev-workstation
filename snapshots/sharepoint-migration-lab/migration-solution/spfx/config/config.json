@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "pulse-footer-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/pulseFooter/PulseFooterApplicationCustomizer.js",
+          "manifest": "./src/extensions/pulseFooter/PulseFooterApplicationCustomizer.manifest.json"
+        }
+      ]
+    },
+    "panel-opener-field-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/panelOpener/PanelOpenerFieldCustomizer.js",
+          "manifest": "./src/extensions/panelOpener/PanelOpenerFieldCustomizer.manifest.json"
+        }
+      ]
+    },
+    "dst-catalogue-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dstCatalogue/DstCatalogueWebPart.js",
+          "manifest": "./src/webparts/dstCatalogue/DstCatalogueWebPart.manifest.json"
+        }
+      ]
+    },
+    "admin-tools-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/adminTools/AdminToolsWebPart.js",
+          "manifest": "./src/webparts/adminTools/AdminToolsWebPart.manifest.json"
+        }
+      ]
+    },
+    "contact-page-info-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/contactPageInfo/ContactPageInfoWebPart.js",
+          "manifest": "./src/webparts/contactPageInfo/ContactPageInfoWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PulseFooterApplicationCustomizerStrings": "lib/extensions/pulseFooter/loc/{locale}.js",
+    "PanelOpenerFieldCustomizerStrings": "lib/extensions/panelOpener/loc/{locale}.js",
+    "DstCatalogueWebPartStrings": "lib/webparts/dstCatalogue/loc/{locale}.js",
+    "AdminToolsWebPartStrings": "lib/webparts/adminTools/loc/{locale}.js",
+    "ContactPageInfoWebPartStrings": "lib/webparts/contactPageInfo/loc/{locale}.js"
+  }
+}

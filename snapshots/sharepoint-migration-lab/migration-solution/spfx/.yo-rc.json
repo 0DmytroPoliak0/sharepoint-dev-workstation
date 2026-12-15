@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "22.22.0",
+    "sdksVersions": {},
+    "version": "1.22.2",
+    "libraryName": "sl-pulse-customization",
+    "libraryId": "d65b8cfa-cea8-4e4c-9e73-95fcc88dabd0",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "SL Pulse Customization",
+    "solutionShortDescription": "SL Pulse Customization description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

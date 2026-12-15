@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "78c156fe-381f-4d54-ae25-2c60cc7a592e",
+  "alias": "PulsePageFooterWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart"],
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "Pulse Page Footer (TEST)" },
+    "description": { "default": "Pulse footer pilot for the final section of a test page." },
+    "officeFabricIconFontName": "Page",
+    "properties": {}
+  }]
+}

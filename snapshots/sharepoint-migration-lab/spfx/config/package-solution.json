@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "FraserHealth Pulse Customization",
+    "id": "d65b8cfa-cea8-4e4c-9e73-95fcc88dabd0",
+    "version": "1.0.0.19",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Pulse SPFx customizations for migration support"
+      },
+      "longDescription": {
+        "default": "Includes the Pulse footer, panel opener field customizer, DST Catalogue, Admin Tools, and Contact Page Info components."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Pulse Customization",
+        "description": "Deploys Pulse SPFx components and extension provisioning assets",
+        "id": "3e0642a6-a843-49c3-856b-fc48664ab97d",
+        "version": "1.0.0.0",
+        "assets": {
+          "elementManifests": [
+            "AppExtension.Footer.xml",
+            "FieldCustomizer.PanelOpener.xml"
+          ]
+        }
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/sl-pulse-customization.sppkg"
+  }
+}

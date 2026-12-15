@@ -1,0 +1,31 @@
+{
+  "Package": "Pulse UserProfiles automatic source launcher",
+  "PreparedDate": "2026-11-05",
+  "CoreImporterChanged": false,
+  "SharePointWritesPerformed": false,
+  "SourceShareAccessVerified": false,
+  "UpstreamExportScheduleVerified": false,
+  "LocalLauncherChecksPassed": 19,
+  "Files": [
+    {
+      "Path": "Run.ps1",
+      "SHA256": "8421CF840ABD3C8588BBFF040FF2F19128B7B1F057914D21F4D97A4CBC3D02FF"
+    },
+    {
+      "Path": "Import-PulseUserProfiles.ps1",
+      "SHA256": "0C6ECD12526A6468998FAD2A4B5C5AAD4DE9FECC64551BA4A00591D864D90F24"
+    },
+    {
+      "Path": "Import-PulseUserProfiles.reviewed.json",
+      "SHA256": "8083B4CD5796BCB18F14CFE1F1AF91386E5491355B88F652F961DCFF3B3BF2E5"
+    },
+    {
+      "Path": "RUN-GUIDE.md",
+      "SHA256": "48FBAEEAD2FC36197C446F81A5536E8E038D7A914B313F710C5CD363D82A397C"
+    },
+    {
+      "Path": "Input/README.md",
+      "SHA256": "505BC42AB1C6613E011F21D70599293AA0D9EAAEF625CDED48E10A8C858017D0"
+    }
+  ]
+}

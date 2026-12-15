@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/DevTestJen/">
+    <Project Path="DevTestJen/PageMigrator.Tests/PageMigrator.Tests.csproj" />
+    <Project Path="DevTestJen/PageMigrator/PageMigrator.csproj" />
+  </Folder>
+</Solution>

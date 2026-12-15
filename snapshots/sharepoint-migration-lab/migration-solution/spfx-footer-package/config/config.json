@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "pulse-footer-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/pulseFooter/PulseFooterApplicationCustomizer.js",
+          "manifest": "./src/extensions/pulseFooter/PulseFooterApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PulseFooterApplicationCustomizerStrings": "lib/extensions/pulseFooter/loc/{locale}.js"
+  }
+}

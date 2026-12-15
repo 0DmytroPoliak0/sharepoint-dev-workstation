@@ -1,0 +1,162 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+// DST catalogue filter dropdowns - match Pulse styling
+$dropdownHeaderBlue: #2066b5;
+$dropdownListBorder: #2066b5;
+$dropdownHeaderGray: #ececec;
+$dropdownItemText: #333333;
+$scrollbarTrack: #c5d9f1;
+$scrollbarThumb: #2066b5;
+
+.dstCatalogue {
+  overflow: visible;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.webPartTitle {
+  margin: 0 0 0.5em 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+}
+
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.filterDropdown {
+  position: relative;
+  width: 100%;
+}
+
+.filterDropdownTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: $dropdownHeaderBlue;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+  &:hover:not(:disabled) {
+    background: darken($dropdownHeaderBlue, 5%);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.filterDropdownTriggerText {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filterDropdownChevron {
+  flex-shrink: 0;
+  margin-left: 8px;
+  font-size: 10px;
+  opacity: 0.9;
+}
+
+.filterDropdownList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid $dropdownListBorder;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+
+  // Scrollbar styling to match screenshot
+  scrollbar-width: thin;
+  scrollbar-color: $scrollbarThumb $scrollbarTrack;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $scrollbarTrack;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $scrollbarThumb;
+    border-radius: 4px;
+  }
+}
+
+.filterDropdownListHeader {
+  padding: 10px 12px;
+  background: $dropdownHeaderGray;
+  color: $dropdownItemText;
+  font-size: 14px;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.filterDropdownListItem {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+  border: none;
+  color: $dropdownItemText;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: #f0f0f0;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}

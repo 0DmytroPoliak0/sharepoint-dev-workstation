@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "FraserHealth Pulse Footer",
+    "id": "874de30e-3a7a-4a33-83df-7de6fb5e7271",
+    "version": "1.0.0.20",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Pulse footer application customizer"
+      },
+      "longDescription": {
+        "default": "Deploys the Pulse footer application customizer and reads footer links from SiteAssets/footer.json"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Pulse Footer",
+        "description": "Deploys the Pulse footer application customizer",
+        "id": "874de30e-3a7a-4a33-83df-7de6fb5e7271",
+        "version": "1.0.0.0",
+        "assets": {
+          "elementManifests": [
+            "AppExtension.Footer.xml"
+          ]
+        }
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/sl-pulse-footer.sppkg"
+  }
+}

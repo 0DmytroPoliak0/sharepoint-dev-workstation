@@ -1,0 +1,11 @@
+{
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "5.0",
+    "rootDir": "./src",
+    "rootDirs": ["./src", "./temp/loc-ts", "./temp/sass-ts", "./temp/static-asset-ts"],
+    "outDir": "./lib",
+    "typeRoots": ["./node_modules/@types"]
+  },
+  "include": ["./src/**/*.ts", "./src/**/*.tsx"]
+}

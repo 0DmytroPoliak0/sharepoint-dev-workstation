@@ -1,0 +1,118 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.contactPageInfo {
+  overflow: hidden;
+  padding: 3px 2px;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  font-family: "BC Sans-1544122737", "BC Sans-785392474", "BC Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 18px;
+  line-height: 1.3;
+
+  &.teams {
+    font-family: "BC Sans-1544122737", "BC Sans-785392474", "BC Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+}
+
+.card {
+  max-width: 520px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fieldLabel {
+  font-weight: 600;
+  font-size: inherit;
+  line-height: 1.3;
+  min-width: 110px;
+  flex: 0 0 110px;
+}
+
+.iconLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f0f0f;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.icon {
+  width: 18px;
+  font-size: 16px;
+  color: #4a4a4a;
+}
+
+.valueText,
+.valueLink {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.valueText {
+  font-size: inherit;
+  line-height: 1.3;
+}
+
+.valueLink {
+  font-size: inherit;
+  line-height: 1.3;
+  color: #005a9e;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.leaderPersonaRow {
+  margin-top: 2px;
+}
+
+.leadersValue {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.leaderPersona {
+  :global(.ms-Persona-primaryText) {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.3;
+  }
+
+  :global(.ms-Persona-details) {
+    padding-left: 8px;
+  }
+}
+
+.personaLink {
+  text-decoration: none;
+
+  &:hover {
+    :global(.ms-Persona-primaryText) {
+      text-decoration: underline;
+    }
+  }
+}
+
+.loading,
+.empty {
+  font-size: inherit;
+  color: #666666;
+  margin-bottom: 0;
+}

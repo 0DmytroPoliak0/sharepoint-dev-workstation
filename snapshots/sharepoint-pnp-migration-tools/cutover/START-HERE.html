@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PnP migration: start here</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;color:#182332;background:#f4f6f9;margin:0}main{max-width:920px;margin:24px auto;background:white;padding:36px 44px;border-radius:12px}h1{font-size:30px;line-height:1.2}h2{font-size:23px;margin-top:36px;border-top:1px solid #ddd;padding-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px;border-left:4px solid #136bb0;font-size:14px;line-height:1.65}a{color:#075c9d}li{margin:8px 0}nav{padding:12px;background:#e9f2fa}code{font-size:.92em}@media print{body{background:white}main{margin:0;padding:0}h2{break-after:avoid}pre{break-inside:avoid}}@media(max-width:650px){main{padding:20px;margin:0}}</style></head><body><main><nav><a href="START-HERE.html">Operator walkthrough</a> · <a href="TEST-SITE.html">Current test site</a></nav>
+<h1 id="start-here-how-to-run-the-pnp-migration-tools">Start here: how to run the PnP migration tools</h1>
+<p><strong>Read this file first. Do not double-click the PowerShell scripts.</strong></p>
+<p>This guide is for someone receiving the ZIP for the first time. The conversion tool changes an already-configured HealthBC PnP page to official PnP. Installing apps and copying Aequos settings happen beforehand.</p>
+<h2 id="extract-the-files">1. Extract the files</h2>
+<ol>
+<li>Save the ZIP to your computer.</li>
+<li>In File Explorer, right-click the ZIP and choose <strong>Extract All → Extract</strong>.</li>
+<li>Open the extracted release folder. If you see another release folder, open it too.</li>
+<li>You are in the correct folder when you see <strong>Invoke-PnPPageIdCutover.ps1</strong>, <strong>Invoke-PnPCutoverBatch.ps1</strong>, and <strong>Get-PnPMigrationInventory.ps1</strong> together. These are the only three files in the scripts-only ZIP.</li>
+<li>Open the separately supplied <strong>START-HERE.html</strong> in your browser. Keep that browser tab open. Instructions and SharePoint app packages are supplied separately, not inside the scripts ZIP.</li>
+</ol>
+<p><strong>Which file is for what?</strong> The first two guides, app packages and detailed documents below are separate resources; only the three operator scripts are in the scripts-only ZIP.</p>
+<ul>
+<li><strong>START-HERE.html</strong> — these instructions.</li>
+<li><strong>TEST-SITE.html</strong> — our current isolated test-site rehearsal.</li>
+<li><strong>packages/pnp-modern-search-parts-v4-healthbc.sppkg</strong> — transitional HealthBC PnP, version 4.23.3.1.</li>
+<li><strong>packages/pnp-modern-search-parts-v4.sppkg</strong> — official PnP, version 4.23.3.0.</li>
+<li><strong>Invoke-PnPPageIdCutover.ps1</strong> — the script you will run for ONE page.</li>
+<li><strong>Get-PnPMigrationInventory.ps1</strong> — lists relevant pages on the connected site.</li>
+<li><strong>Invoke-PnPCutoverBatch.ps1</strong> — optional batch tool; instructions are in HANDOFF.md.</li>
+<li><strong>HANDOFF.md / TEST-EVIDENCE.md</strong> — technical detail and test results; open with a text editor.</li>
+</ul>
+<h2 id="get-the-page-ready-before-running-the-script">2. Get the page ready before running the script</h2>
+<p>For the <strong>production rollout</strong>, the app administrator and page operator perform these steps:</p>
+<ol>
+<li>Administrator: open the organization's <strong>tenant App Catalog → Apps for SharePoint → Upload</strong>. Select the separately supplied <strong>pnp-modern-search-parts-v4-healthbc.sppkg</strong>. Deploy for targeted site installation; leave automatic availability to all sites unchecked.</li>
+<li>Operator: open the target SharePoint site → <strong>Settings → Add an app</strong>. Add the HealthBC PnP package. If identical titles appear, have the administrator confirm the package/version before selecting.</li>
+<li>Operator: edit the page. Add <strong>PnP – Search Box</strong> and <strong>PnP – Search Results</strong>, copy/adapt the Aequos settings and connect the new Results part to the new Search Box. Test a known match, a no-match query and clearing the search. Remove the Aequos parts only after comparison, then publish.</li>
+<li>Administrator: after ALL affected sites/pages have cleared Aequos dependencies, uninstall Aequos site instances and retire its tenant package. Deploy <strong>packages/pnp-modern-search-parts-v4.sppkg</strong>, then install official PnP on the target sites. Keep HealthBC PnP installed.</li>
+<li>Operator: now run the page conversion below.</li>
+</ol>
+<p>The central catalog URL and production client ID must come from your administrator; they are not universal links. Aequos and official PnP share a package ID, which is why their central deployment order matters.</p>
+<p><strong>For our one-site rehearsal, use TEST-SITE.html instead of the production catalog retirement step. Do not remove the shared tenant Aequos package for one test.</strong></p>
+<p><strong>Optional backups:</strong> the original Aequos page export is a separate manual choice. The conversion script retains NO original-page backup by default. Later, add <strong>-CreateBackup</strong> only if you want a local recovery export. Neither option creates a duplicate SharePoint page.</p>
+<h2 id="open-powershell-in-the-extracted-folder">3. Open PowerShell in the extracted folder</h2>
+<ol>
+<li>In File Explorer, open the folder containing <strong>Invoke-PnPPageIdCutover.ps1</strong>.</li>
+<li>Click the File Explorer address bar.</li>
+<li>Type <strong>pwsh</strong> and press <strong>Enter</strong>.</li>
+<li>A PowerShell window opens. Keep this SAME window for all commands below.</li>
+</ol>
+<p>Paste this check:</p>
+<pre><code>Get-Item .\Invoke-PnPPageIdCutover.ps1
+$PSVersionTable.PSVersion
+Get-Module -ListAvailable PnP.PowerShell | Select-Object Name, Version
+</code></pre>
+<p><strong>Expected:</strong> the script file is listed; PowerShell is version 7; a PnP.PowerShell module is listed. Use the organization's approved compatible versions. Current PnP installation guidance requires PowerShell 7.4 or later.</p>
+<p>If pwsh is not found, the module is missing, or scripts are blocked, have IT provide the approved PowerShell/PnP environment and script permissions. Do not change execution policy to bypass a block.</p>
+<h2 id="connect-to-your-site">4. Connect to your site</h2>
+<p>Paste this whole block into that PowerShell window:</p>
+<pre><code>$ErrorActionPreference = 'Stop'
+$siteUrl = Read-Host 'Paste the target site URL, without /SitePages/...'
+$clientId = Read-Host 'Paste the approved PnP sign-in client ID'
+$pageName = Read-Host 'Enter the page filename, for example TopicHome.aspx'
+$catalogScope = Read-Host 'Where is OFFICIAL PnP installed from? Enter Tenant or Site'
+if ($catalogScope -notin @('Tenant', 'Site')) { throw 'Enter Tenant or Site.' }
+Import-Module PnP.PowerShell -ErrorAction Stop
+Connect-PnPOnline -Url $siteUrl -Interactive -ClientId $clientId -ErrorAction Stop
+Get-PnPWeb | Select-Object Url
+</code></pre>
+<p>Sign in when the browser opens. Return to PowerShell.</p>
+<p><strong>Expected:</strong> the displayed URL is the site you intend to change. If it differs or a red error appears, stop and resolve that first. Tenant means the central catalog; Site means that site's own catalog. This setting identifies the official package source, not the page's location.</p>
+<h2 id="check-the-page-without-changing-it">5. Check the page without changing it</h2>
+<p>Paste:</p>
+<pre><code>&amp; .\Invoke-PnPPageIdCutover.ps1 -PageName $pageName -OutputDirectory '.\runs' -OfficialPackageScope $catalogScope
+</code></pre>
+<p><strong>Expected:</strong> Status is <strong>PreparedOnly</strong>. You will also see the site, page, number of components and log path. This creates local working files but makes no SharePoint page changes.</p>
+<p>If it says <strong>AlreadyOfficial</strong>, this page is already converted; choose a HealthBC PnP page to test a real conversion. If it errors, stop and send the full error to the migration owner. Do not remove apps to guess at a fix.</p>
+<h2 id="convert-the-page-with-an-operator-checkpoint">6. Convert the page with an operator checkpoint</h2>
+<p>Paste:</p>
+<pre><code>&amp; .\Invoke-PnPPageIdCutover.ps1 -PageName $pageName -OutputDirectory '.\runs' -OfficialPackageScope $catalogScope -Apply -StepByStep -Confirm:$false
+</code></pre>
+<ol>
+<li>Read the site and page displayed.</li>
+<li>At the prompt, type <strong>CONTINUE</strong> and press Enter to change that page. Any other answer stops before the change.</li>
+<li>Watch the stages: <strong>Applying → Imported → ConnectionsRepaired → Verified → Complete</strong>.</li>
+<li>Wait for <strong>Status: ConvertedAndVerified</strong>.</li>
+</ol>
+<p>The script imports the page and repairs its connections together. It does not pause in the middle of that operation. It leaves publication to you.</p>
+<p><strong>Want an optional backup?</strong> Add <strong>-CreateBackup</strong> to the end of the command above before running it. Otherwise no original export is retained. The converted template and logs are still saved locally.</p>
+<h2 id="inspect-and-publish">7. Inspect and publish</h2>
+<ol>
+<li>Open the target page in SharePoint and enter <strong>Edit</strong> to inspect the saved draft. An ordinary reader view may still show the previous published version.</li>
+<li>Test the same matching query, no-match query and clear/reset behavior used before conversion.</li>
+<li>Check layout and links.</li>
+<li>If correct, click <strong>Publish changes</strong>.</li>
+<li>Reload the published page and repeat the searches.</li>
+</ol>
+<p><strong>If something fails:</strong> stop; do not publish. Keep the packages installed. Send the error, page URL and run log to the migration owner. Recovery details are in HANDOFF.md. No automatic rollback is performed.</p>
+<h2 id="find-the-logs">8. Find the logs</h2>
+<p>In the PowerShell window, paste:</p>
+<pre><code>Invoke-Item .\runs
+</code></pre>
+<p>File Explorer opens the <strong>runs</strong> folder beside the script. Open the newest <strong>TopicHome-events-....jsonl</strong> (or your page name) with <strong>Notepad</strong>. It contains the stage-by-stage record. The terminal also prints this file's full path. Initial precheck errors appear in PowerShell before a per-page log exists.</p>
+<p>Only after every target page passes and inventory confirms no HealthBC references remain should the administrator uninstall HealthBC PnP and remove its catalog package.</p>
+<h2 id="where-we-are-now">Where we are now</h2>
+<p>Our current rehearsal has a working Aequos page. We have NOT yet added/configured HealthBC PnP on that page. Follow <strong>TEST-SITE.html</strong> for that next step; do not run the conversion command yet.</p>
+<p>References: <a href="https://pnp.github.io/powershell/articles/installation.html">PnP installation</a>, <a href="https://pnp.github.io/powershell/cmdlets/Connect-PnPOnline.html">PnP connection</a>.</p>
+
+
+</main></body></html>

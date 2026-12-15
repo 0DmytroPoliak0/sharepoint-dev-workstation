@@ -1,0 +1,31 @@
+{
+  "SiteUrl": "https://example.sharepoint.com/sites/sample-3a2e0281",
+  "ListId": "439e7f0c-c8d9-437d-837f-74e49a5ebd7b",
+  "ExpectedListTitle": "UserProfiles",
+  "ExpectedListPath": "/sites/pulse-contact-directory-DEV-fh/Lists/UserProfiles",
+  "ClientId": "ec318d33-5d9e-5cc5-931d-0962596087e7",
+  "ContentTypeName": "FH Contact directory user profile",
+  "ContentTypeId": "0x010096366EFA5BC6C04C8942ED46BA56755900B30CF9D230A53949BF24C2D07AFA66DF",
+  "InputPath": "",
+  "OutputDirectory": "Logs",
+  "TitleSourceColumn": "Name",
+  "FieldMappings": [
+    { "Source": "SID", "DisplayName": "SID (FHSUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Reject" },
+    { "Source": "Name", "DisplayName": "Name (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Reject" },
+    { "Source": "Email", "DisplayName": "Email (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "Login", "DisplayName": "Login (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Reject" },
+    { "Source": "JobTitleHR", "DisplayName": "JobTitleHR (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "JobTitleOverride", "DisplayName": "JobTitleOverride (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "DepartmentHR", "DisplayName": "DepartmentHR (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "DepartmentOverride", "DisplayName": "DepartmentOverride (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "ReportsToHR", "DisplayName": "ReportsToHR (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "ReportsToOverride", "DisplayName": "ReportsToOverride (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "Company", "DisplayName": "Company (FHCDUP)", "InternalName": "FHCDUPcompany", "Type": "TaxonomyFieldType", "BlankPolicy": "Preserve" },
+    { "Source": "WorkPhone", "DisplayName": "WorkPhone (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "Mobile", "DisplayName": "Mobile (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "Fax", "DisplayName": "Fax (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "Pager", "DisplayName": "Pager (FHCDUP)", "InternalName": "", "Type": "Text", "BlankPolicy": "Preserve" },
+    { "Source": "WorkSite", "DisplayName": "WorkSite (FHCDUP)", "InternalName": "FHCDUPworkSite", "Type": "TaxonomyFieldType", "BlankPolicy": "Preserve" },
+    { "Source": "Assistant", "DisplayName": "Assistant (FHCDUP)", "InternalName": "FHCDUPassistant", "Type": "User", "BlankPolicy": "Preserve" }
+  ]
+}

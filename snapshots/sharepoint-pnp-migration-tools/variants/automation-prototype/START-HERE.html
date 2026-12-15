@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PnP Migration — start here</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;background:#f3f6fa;color:#192333;margin:0}main{max-width:850px;margin:24px auto;background:white;padding:32px}h1{font-size:30px}h2{font-size:23px;margin-top:32px}pre{background:#eef3f8;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}li{margin:8px 0}aside{background:#fff3d7;padding:16px}code{font-size:15px}@media print{main{margin:0;padding:0}body{background:white}}</style></head><body><main>
+<h1>PnP Migration — automation prototype</h1>
+<aside><strong>Prototype:</strong> the proven delivery ZIP is unchanged. Test this copy in the test tenant before approving it for production.</aside>
+<p><strong>Edit one file: Sites.json. Run one file: Run.ps1.</strong> Use this same folder for the next sites and pages.</p>
+<h2>1. Open this folder</h2>
+<p>Extract the ZIP, then open <strong>PnP-Migration</strong>. Keep the folder together:</p>
+<ul><li><strong>START-HERE.html</strong> — this guide.</li><li><strong>Sites.json</strong> — the only settings you edit.</li><li><strong>Run.ps1</strong> — the file you run.</li><li><strong>Scripts</strong> — required conversion code; leave it alone.</li><li><strong>Packages</strong> — HealthBC PnP, official PnP, and the original Aequos package.</li></ul>
+<h2>2. Prepare the site and page</h2>
+<p>The runner handles the final PnP ID conversion. The administrator and page editor first do the following:</p>
+<ol><li>Administrator deploys <strong>Packages/pnp-modern-search-parts-v4-healthbc.sppkg</strong> (version 4.23.3.2) to the tenant App Catalog and installs it on selected sites, keeping Aequos available. Leave automatic availability to all sites unchecked.</li>
+<li>Editor opens the target page → <strong>Edit</strong>. Adds the web parts whose names end in <strong>HealthBC</strong>, copies/adapts Aequos settings, connects the new PnP parts and tests search. Removes Aequos page parts after comparison, then publishes.</li>
+<li>Administrator makes official PnP available and installs <strong>Packages/pnp-modern-search-parts-v4.sppkg</strong> (4.23.3.0). Keep HealthBC PnP installed until conversion is verified.</li></ol>
+<aside>After migrating every affected page on a site, uninstall Aequos from that site. After all affected sites are clear, remove Aequos from the tenant App Catalog. Then upload, enable and install official PnP. Keep HealthBC PnP installed during conversion.</aside>
+<h2>3. Edit only Sites.json</h2>
+<p>Right-click <strong>Sites.json → Open with → Notepad</strong>. Set the site URL and page filenames; save. For example:</p>
+<pre>{
+  "Sites": [
+    {
+      "SiteUrl": "https://example.sharepoint.com/sites/sample-297df15c",
+      "Pages": ["TopicHome.aspx", "AnotherPage.aspx"]
+    },
+    {
+      "SiteUrl": "https://example.sharepoint.com/sites/sample-1d38c952",
+      "Pages": ["Home.aspx"]
+    }
+  ]
+}</pre>
+<p>Replace the example site names and page filenames with your targets. Keep quotes and commas as shown. Use site URLs without /SitePages and page filenames without folders.</p>
+<h2>4. Open PowerShell here</h2>
+<ol><li>In File Explorer, open the folder containing Run.ps1.</li><li>Click the address bar, type <strong>pwsh</strong>, and press Enter.</li><li>Paste this command:</li></ol>
+<pre>.\Run.ps1</pre>
+<p>Use the approved PowerShell 7.4+ environment with a compatible PnP.PowerShell module. If pwsh/module is unavailable or script execution is blocked, IT must provide the approved environment. Do not bypass execution policy.</p>
+<h2>5. Choose the required operation</h2>
+<p>Options 3–6 check or install the fixed HealthBC/official PnP packages on every distinct site in Sites.json. The script discovers the catalogue app by exact title and version; operators do not enter an app ID. Installation pauses on each site and requires typing <strong>INSTALL</strong>. Uploading/removing tenant catalogue packages remains an administrator action.</p>
+<p><strong>Recommended order:</strong></p>
+<ol><li>Administrator uploads/enables HealthBC PnP once in the tenant App Catalog.</li><li>Run option <strong>3</strong>, then <strong>4</strong>, to check/install HealthBC PnP on the listed sites.</li><li>Editors add HealthBC PnP parts, copy/adapt Aequos settings page by page, test, remove Aequos parts and publish.</li><li>After every affected site is clear of Aequos, administrator removes Aequos from the tenant App Catalog and uploads/enables official PnP.</li><li>Run option <strong>5</strong>, then <strong>6</strong>, to check/install official PnP on the listed sites.</li><li>Run option <strong>1</strong>, then <strong>2</strong>, to convert page IDs, verify and publish.</li><li>Verify search and Edit mode before removing HealthBC PnP.</li></ol>
+<aside>Two PnP packages are temporarily required. HealthBC PnP can coexist with Aequos because it has different IDs. After page IDs are changed to official IDs, official PnP supplies the code for those components. Replacing page IDs does not transform or replace the installed package.</aside>
+<p>Options 1–2 perform the tested page conversion:</p>
+<ol><li>Enter <strong>1</strong> for Check only. Sign in when asked. Check prepares local files; it does not change SharePoint pages. Expect <strong>PreparedOnly</strong>.</li>
+<li>If checks pass, run <strong>.\Run.ps1</strong> again and enter <strong>2</strong> for Convert.</li>
+<li>The script pauses before changing each page and displays <code>Ready to update https://example.sharepoint.com/sites/sample-297df15c/SitePages/YOUR-PAGE.aspx. Publish after verification: True. Type CONTINUE to proceed; anything else stops:</code><br>Check that the displayed site and page are correct, type <strong>CONTINUE</strong> exactly, then press <strong>Enter</strong>. Repeat for each page. Pressing Enter without typing CONTINUE, or entering anything else, stops the run before that page is changed. Previously completed pages remain changed.</li>
+<li>Watch <strong>Applying → Verified → Published → Complete</strong>. Expect <strong>ConvertedAndVerified</strong>. The script updates IDs directly without importing or rebuilding the page.</li></ol>
+<p>If the result is <strong>AlreadyOfficial</strong>, that page is skipped and is not republished; it is not a new conversion test. On an error the run stops. Previously completed pages are not automatically rolled back.</p>
+<h2>6. Verify the published page</h2>
+<p>The script publishes automatically after verification, without a second prompt. Expect <strong>Published: True</strong>. Open the page in SharePoint. Confirm the results load, test the searches available on that page, and check layout and links. Click <strong>Edit</strong> and confirm Edit mode opens; then exit without making changes. A page may contain Search Results without a Search Box—verify the parts actually present. If verification or publishing fails, stop, keep HealthBC PnP installed, and give the migration owner the page URL and newest log folder.</p>
+<h2>7. Logs and the next run</h2>
+<p>Open <strong>Logs</strong> in this folder → newest <strong>run-…</strong> folder. Open <strong>session.jsonl</strong> with Notepad for the overall result; <strong>…-events-….jsonl</strong> contains page stages. Configuration errors shown before sign-in appear in PowerShell. Logs are created when a run starts.</p>
+<p>For the next run, edit only <strong>Sites.json</strong> and run <strong>.\Run.ps1</strong> again. No command parameters are needed.</p>
+<h2>Fixed behavior</h2>
+<ul><li>Backups OFF; no duplicate SharePoint pages or page exports are created by the standard run. Logs are retained locally.</li><li>Production sign-in uses client ID 9bc3ab49-b65d-410a-85ad-de819febfddc. Expected official package version: 4.23.3.0.</li><li>The runner verifies the installed official package before conversion.</li><li>Conversion pauses before each page. Publishing runs automatically after verification. The first failure stops the run.</li><li>Only listed pages are selected. App installation/removal and Aequos settings migration remain operator tasks. Close editing tabs before running.</li></ul>
+<p>The administrator retires HealthBC PnP only after all target pages pass and no dependencies remain. A different tenant, sign-in app or package version requires a maintainer update to the runner, not an operator settings change.</p>
+<p>After conversion, confirm the page opens in Edit mode as well as displaying working search results.</p>
+</main></body></html>

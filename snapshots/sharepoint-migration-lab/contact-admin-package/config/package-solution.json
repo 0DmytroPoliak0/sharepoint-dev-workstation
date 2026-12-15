@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "FraserHealth Pulse Contact and Admin",
+    "id": "b8dfb4b3-dcd9-4c49-920a-f663cc113c67",
+    "version": "1.0.0.19",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Pulse Contact Page Info and Admin Tools"
+      },
+      "longDescription": {
+        "default": "Includes the Contact Page Info web part and Admin Tools web part."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Pulse Contact and Admin",
+        "description": "Deploys the Contact Page Info and Admin Tools web parts",
+        "id": "b8dfb4b3-dcd9-4c49-920a-f663cc113c67",
+        "version": "1.0.0.0",
+        "assets": {
+          "elementManifests": []
+        }
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/sl-pulse-contact-admin.sppkg"
+  }
+}

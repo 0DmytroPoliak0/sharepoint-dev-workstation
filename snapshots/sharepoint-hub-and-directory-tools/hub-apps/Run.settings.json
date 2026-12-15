@@ -1,0 +1,7 @@
+{
+  "HubSiteUrl": "https://example.sharepoint.com/sites/sample-6a32ecd0",
+  "AdminUrl": "https://example-admin.sharepoint.com",
+  "ClientId": "ec318d33-5d9e-5cc5-931d-0962596087e7",
+  "ManifestPath": "PulseApps.json",
+  "ReportDirectory": "Reports"
+}

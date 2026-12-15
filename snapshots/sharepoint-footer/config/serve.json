@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://example.sharepoint.com/sites/sample-a58bc5e9/SitePages/FH-Landing-Page.aspx",
+      "customActions": {
+        "58c76b5a-a9b5-4b11-9b7c-8a4d7adce217": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "footerSiteUrl": "https://example.sharepoint.com/sites/sample-514f07b0",
+            "dataJsonUrl": "https://example.sharepoint.com/sites/sample-514f07b0/SiteAssets/footer.json",
+            "logoImageUrl": "https://example.sharepoint.com/sites/sample-514f07b0/SiteAssets/PulseLogos/Pulse-footer-logo.png"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# User-specific config with secrets (optional: rename to appsettings.Development.json and ignore)
+# appsettings.Development.json
+
+# IDE
+.vs/
+.idea/
+*.rsuser
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local run artifacts
+.dotnet/
+Analysis/
+Logs/
+Auth/*_org.txt
+
+# Local secrets / machine-specific config
+appsettings.json

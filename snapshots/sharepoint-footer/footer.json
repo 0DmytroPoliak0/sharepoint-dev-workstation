@@ -1,0 +1,15 @@
+{
+  "sections": [
+    {
+      "id": "test-resources",
+      "title": "Test resources",
+      "links": [
+        {
+          "id": "test-home",
+          "text": "Pulse test home",
+          "url": "https://example.sharepoint.com/sites/sample-514f07b0"
+        }
+      ]
+    }
+  ]
+}
