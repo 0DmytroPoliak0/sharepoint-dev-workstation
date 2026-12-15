@@ -1,6 +1,13 @@
-# SharePoint PnP Migration Tools
+# SharePoint PnP Search Cutover and Site Provisioning Tools
 
-PnP Search cutover, PnP site provisioning scripts, and reusable migration runners.
+PowerShell tools for PnP Modern Search cutover, page preparation, and site template provisioning in SharePoint Online.
+
+**Built with** PowerShell, PnP.PowerShell, SharePoint Online.
+
+## Start here
+
+- Use [cutover](cutover/) for inventory and draft migration workflows. Use [migration-runner](migration-runner/) for an example site list and runnable structure.
+- Browse [site template tools](site-template-tools/) for provisioning and merging templates across development sites.
 
 This source snapshot uses example environment settings. Supply the development tenant and app registration required by the project. Review deployment scripts in a test environment and use preview or inventory modes where available.
 

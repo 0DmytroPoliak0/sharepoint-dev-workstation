@@ -1,6 +1,33 @@
-# SharePoint developer workstation
+# SharePoint Developer Toolkit and Windows Workstation Setup
 
-Set up a Windows laptop for SharePoint Framework, PowerShell automation, and .NET migration projects. The script uses package IDs from WinGet so each installer can be retrieved when needed.
+Find SharePoint Online projects for intranet web parts, Power Apps integration, SharePoint 2016 migration, PnP PowerShell automation, and Google Analytics 4 reporting. The Windows setup below covers the tools used to build or run them.
+
+## SharePoint projects
+
+### Intranet web parts
+
+- [Homepage Quick Links and My Favorites](https://github.com/0DmytroPoliak0/sharepoint-my-favorites-solution). SPFx and React web parts for personal shortcuts and a shared links catalogue.
+- [Quick Links and Homepage Provisioning Toolkit](https://github.com/0DmytroPoliak0/sharepoint-homepage-quick-links-toolkit). Mobile editing variants and PowerShell setup for a shared catalogue.
+- [Document Catalogue and Power Apps Query Bridge](https://github.com/0DmytroPoliak0/sharepoint-dst-toolkit). Large-library browsing, a details panel, and query parameters for an embedded canvas app.
+- [News Page Metadata Web Part](https://github.com/0DmytroPoliak0/sharepoint-news-page-info). Editorial dates, bylines, and categories on SharePoint News.
+- [Contact Page Info Web Part](https://github.com/0DmytroPoliak0/sharepoint-contact-web-part). Contact and address information for intranet pages.
+- [SharePoint Footer for SPFx](snapshots/sharepoint-footer/). Application customizer and page-footer web part.
+
+### Migration, search, and administration
+
+- [SharePoint 2016 to SharePoint Online Page Migrator](https://github.com/0DmytroPoliak0/SP2016-to-SPO-migration-app). C# and .NET tool for turning classic publishing and wiki pages into modern pages.
+- [SharePoint News Page Migrator](https://github.com/0DmytroPoliak0/sharepoint-news-page-migrator). Inventory legacy news, stage drafts, carry links forward, and verify publication.
+- [Bulk Page Publishing with PnP PowerShell](https://github.com/0DmytroPoliak0/sharepoint-page-publishing). Batch Site Pages publication and search visibility.
+- [PnP Modern Search Customizations](https://github.com/0DmytroPoliak0/sharepoint-pnp-modern-search-customizations). Downstream SPFx source for a side-by-side search cutover.
+- [PnP Search Cutover and Site Provisioning](snapshots/sharepoint-pnp-migration-tools/). Migration runners, inventory, and site template utilities.
+- [SharePoint Admin Tools Web Part](https://github.com/0DmytroPoliak0/sharepoint-admin-web-part). Contact list and document library provisioning.
+- [Hub and Directory Administration](snapshots/sharepoint-hub-and-directory-tools/). Hub app deployment, search configuration, and profile maintenance.
+- [SharePoint Migration Lab](snapshots/sharepoint-migration-lab/). Archived .NET migration and SPFx examples.
+
+### Analytics and reporting
+
+- [GA4 SharePoint Usage Analysis](https://github.com/0DmytroPoliak0/sharepoint-ga4-analysis-tools). Python and JavaScript scripts for click reporting and traffic-source analysis.
+- [Automated GA4 Excel Reports for SharePoint](https://github.com/0DmytroPoliak0/Automated-SharePoint-analytics-GA4-Python). Generate reports with Python and upload them with PowerShell.
 
 ## Base tools
 
@@ -21,32 +48,3 @@ Git, GitHub CLI, PowerShell 7, and Visual Studio Code are included by default. A
 3. **PnP PowerShell**. In a compatible `pwsh` session, install the project’s version of `PnP.PowerShell` with `Install-Module PnP.PowerShell -RequiredVersion <version> -Scope CurrentUser`. Configure a development tenant and an Entra app registration issued for that tenant. [PnP installation guide](https://pnp.github.io/powershell/articles/installation.html) · [PnP authentication guide](https://pnp.github.io/powershell/articles/registerapplication.html)
 4. **.NET**. Verify the SDK with `dotnet --list-sdks`. Run `dotnet restore` and `dotnet build` from the solution or project directory. Save local settings using the project’s configuration guidance.
 5. **Python**. Use the project’s documented Python version and create a project-local environment with `python -m venv .venv`. Restore the project’s documented dependencies. [Python downloads](https://www.python.org/downloads/)
-
-## SharePoint projects
-
-- [Homepage Quick Links](https://github.com/0DmytroPoliak0/sharepoint-my-favorites-solution) is an SPFx web part for arranging personal favorites and browsing a shared catalogue.
-- [SharePoint Page Migrator](https://github.com/0DmytroPoliak0/SP2016-to-SPO-migration-app) converts SharePoint 2016 page content into modern SharePoint Online pages.
-- [SharePoint analytics automation](https://github.com/0DmytroPoliak0/Automated-SharePoint-analytics-GA4-Python) uses GA4, Python, and PowerShell for recurring reporting.
-
-## Additional SharePoint source
-
-Browse the dedicated source repositories for their own build instructions and configuration.
-
-- [sharepoint-homepage-quick-links-toolkit](https://github.com/0DmytroPoliak0/sharepoint-homepage-quick-links-toolkit). SharePoint Framework homepage favorites, mobile variants, and homepage and catalogue setup scripts.
-- [sharepoint-news-page-migrator](https://github.com/0DmytroPoliak0/sharepoint-news-page-migrator). A .NET SharePoint page and news migration toolkit with offline checks.
-- [sharepoint-page-publishing](https://github.com/0DmytroPoliak0/sharepoint-page-publishing). PowerShell utilities for batch page publication and search visibility.
-- [sharepoint-dst-toolkit](https://github.com/0DmytroPoliak0/sharepoint-dst-toolkit). SharePoint Framework catalogue browsing, panel integration, and a Power Apps query bridge.
-- [sharepoint-news-page-info](https://github.com/0DmytroPoliak0/sharepoint-news-page-info). SPFx project collection featuring a news page information web part.
-- [sharepoint-admin-web-part](https://github.com/0DmytroPoliak0/sharepoint-admin-web-part). SharePoint Framework administration web part.
-- [sharepoint-contact-web-part](https://github.com/0DmytroPoliak0/sharepoint-contact-web-part). SharePoint Framework contact and address web part.
-- [sharepoint-pnp-modern-search-customizations](https://github.com/0DmytroPoliak0/sharepoint-pnp-modern-search-customizations). PnP Modern Search customization source for SharePoint Online.
-- [sharepoint-ga4-analysis-tools](https://github.com/0DmytroPoliak0/sharepoint-ga4-analysis-tools). Python and JavaScript utilities for analyzing SharePoint usage with Google Analytics.
-
-## Source snapshots in this repository
-
-These folders contain separate projects. Project-specific licenses are included in the relevant folders.
-
-- [sharepoint-footer](snapshots/sharepoint-footer/). SharePoint Framework footer extension and page-footer web part.
-- [sharepoint-pnp-migration-tools](snapshots/sharepoint-pnp-migration-tools/). PnP Search cutover, PnP site provisioning scripts, and reusable migration runners.
-- [sharepoint-hub-and-directory-tools](snapshots/sharepoint-hub-and-directory-tools/). Hub app management, search configuration, and user profile import scripts.
-- [sharepoint-migration-lab](snapshots/sharepoint-migration-lab/). Earlier page migration and SPFx projects kept as separate development snapshots.

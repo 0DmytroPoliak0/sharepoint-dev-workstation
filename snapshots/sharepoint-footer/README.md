@@ -1,6 +1,13 @@
-# SharePoint Footer
+# SharePoint Online Footer for SPFx
 
-SharePoint Framework footer extension and page-footer web part.
+SharePoint Framework footer extension and a page-footer web part for modern intranet pages.
+
+**Built with** TypeScript, React, SharePoint Framework (SPFx).
+
+## Start here
+
+- See the [footer source](src/) for the application customizer and the page-footer web part.
+- Start with the [project build and usage notes](UPSTREAM-README.md) for the two packaging approaches.
 
 This source snapshot uses example environment settings. Supply the development tenant and app registration required by the project. Review deployment scripts in a test environment and use preview or inventory modes where available.
 
