@@ -24,10 +24,18 @@ Find SharePoint Online projects for intranet web parts, Power Apps integration, 
 - [Hub and Directory Administration](snapshots/sharepoint-hub-and-directory-tools/). Hub app deployment, search configuration, and profile maintenance.
 - [SharePoint Migration Lab](snapshots/sharepoint-migration-lab/). Archived .NET migration and SPFx examples.
 
+- [Link to a Document Migration](https://github.com/0DmytroPoliak0/sharepoint-link-to-document-migration). Export classic link items and recreate them in SharePoint Online with taxonomy.
+- [Intranet URL Mapping Workbook](https://github.com/0DmytroPoliak0/intranet-url-mapping-workbook). Rank proposed destination sites in Excel with Python and review the suggestions.
+
 ### Analytics and reporting
 
 - [GA4 SharePoint Usage Analysis](https://github.com/0DmytroPoliak0/sharepoint-ga4-analysis-tools). Python and JavaScript scripts for click reporting and traffic-source analysis.
 - [Automated GA4 Excel Reports for SharePoint](https://github.com/0DmytroPoliak0/Automated-SharePoint-analytics-GA4-Python). Generate reports with Python and upload them with PowerShell.
+
+## Power Platform and Power BI
+
+- [Power Platform Automation Examples](https://github.com/0DmytroPoliak0/power-platform-automation-examples). Power Apps forms, Forms approvals, and scheduled SharePoint contact inventory.
+- [Power BI Migration Progress Report](https://github.com/0DmytroPoliak0/power-bi-migration-progress-report). PBIP, Power Query, and DAX for tracking site and page progress with synthetic data.
 
 ## Base tools
 
